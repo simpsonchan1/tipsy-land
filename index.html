@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Tipsy Land — Party Board Game</title>
+  <meta name="description" content="Play Tipsy Land, the wild party drinking (or mocktail!) board game with animated dice, mini-games, Truth or Dare, Never Have I Ever, Wild Rules, Speed Run, and Couples Showdown.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link visually-hidden">Skip to game</a>
+
+  <!-- Global polite live region for screen reader announcements -->
+  <div id="live-announcer" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Confetti canvas for victory celebration -->
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Subtle glowing ambience background -->
+  <div class="bg-orb orb-1" aria-hidden="true"></div>
+  <div class="bg-orb orb-2" aria-hidden="true"></div>
+  <div class="bg-orb orb-3" aria-hidden="true"></div>
+
+  <header class="app-header">
+    <div class="brand">
+      <div class="brand-badge" aria-hidden="true">🍹</div>
+      <div>
+        <span class="brand-title">TIPSY LAND</span>
+        <span class="brand-tag" id="header-mode-tag">Party Board Game</span>
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <button type="button" class="icon-btn" id="btn-add-rule" aria-label="Add wild house rule" hidden>
+        <span aria-hidden="true">⚡</span>
+        <span class="btn-label">Rule</span>
+      </button>
+      <button type="button" class="icon-btn" id="btn-open-log" aria-label="Open scoreboard and drink log" hidden>
+        <span aria-hidden="true">📊</span>
+        <span class="btn-label">Log</span>
+      </button>
+      <button type="button" class="icon-btn" id="btn-sound-toggle" aria-pressed="true" aria-label="Toggle sound effects">
+        <span id="sound-icon" aria-hidden="true">🔊</span>
+        <span class="btn-label" id="sound-label">SFX</span>
+      </button>
+      <button type="button" class="icon-btn" id="btn-open-rules" aria-label="Game rules and how to play">
+        <span aria-hidden="true">❓</span>
+        <span class="btn-label">Rules</span>
+      </button>
+      <button type="button" class="icon-btn" id="btn-return-setup" aria-label="Back to setup" hidden>
+        <span aria-hidden="true">⚙️</span>
+        <span class="btn-label">Setup</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main-content" class="app-main">
+    <!-- ==================== SETUP VIEW ==================== -->
+    <section id="setup-view" class="setup-shell" aria-labelledby="setup-heading">
+      <div class="hero-card">
+        <p class="hero-eyebrow">852 Party Lounge Edition</p>
+        <h1 id="setup-heading" class="hero-title">
+          Welcome to <span class="gradient-text">Tipsy Land</span>
+        </h1>
+        <p class="hero-subtitle">
+          Roll the die, race your squad to the crown, survive Truth or Dare, Never Have I Ever, wild custom rules, and built-in mini-games. Play with cocktails or mocktails!
+        </p>
+        <div class="feature-pills" aria-label="Game highlights">
+          <span class="pill">🎲 2–8 Players</span>
+          <span class="pill">⚡ Speed Run Mode</span>
+          <span class="pill">💞 Couples Showdown</span>
+          <span class="pill">🥤 Mocktail Friendly</span>
+        </div>
+      </div>
+
+      <form id="setup-form" class="setup-grid" novalidate>
+        <!-- Left column: Mode & Vibe -->
+        <div class="panel setup-panel">
+          <h2 class="panel-heading">1. Pick Your Mode</h2>
+
+          <fieldset class="choice-group">
+            <legend class="field-legend">Game Mode</legend>
+            <div class="choice-cards cols-3">
+              <label class="choice-card">
+                <input type="radio" name="gameMode" value="classic" checked>
+                <span class="choice-emoji" aria-hidden="true">🎉</span>
+                <strong>Classic</strong>
+                <small>40 spaces</small>
+              </label>
+              <label class="choice-card">
+                <input type="radio" name="gameMode" value="speedrun">
+                <span class="choice-emoji" aria-hidden="true">⏱️</span>
+                <strong>Speed Run</strong>
+                <small>5s timer · 28 tiles</small>
+              </label>
+              <label class="choice-card">
+                <input type="radio" name="gameMode" value="couples">
+                <span class="choice-emoji" aria-hidden="true">💞</span>
+                <strong>Couples</strong>
+                <small>Teams share fate</small>
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset class="choice-group">
+            <legend class="field-legend">Drink Edition</legend>
+            <div class="choice-cards cols-2">
+              <label class="choice-card">
+                <input type="radio" name="drinkMode" value="party" checked>
+                <span class="choice-emoji" aria-hidden="true">🍹</span>
+                <strong>Party (21+)</strong>
+                <small>Sips &amp; penalty shots</small>
+              </label>
+              <label class="choice-card">
+                <input type="radio" name="drinkMode" value="mocktail">
+                <span class="choice-emoji" aria-hidden="true">🥤</span>
+                <strong>Mocktail / Zero</strong>
+                <small>Water, soda or juice</small>
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset class="choice-group">
+            <legend class="field-legend">Spicy Level</legend>
+            <div class="choice-cards cols-3">
+              <label class="choice-card">
+                <input type="radio" name="spicyLevel" value="chill">
+                <span class="choice-emoji" aria-hidden="true">😎</span>
+                <strong>Chill</strong>
+                <small>Icebreakers</small>
+              </label>
+              <label class="choice-card">
+                <input type="radio" name="spicyLevel" value="classic" checked>
+                <span class="choice-emoji" aria-hidden="true">🌶️</span>
+                <strong>Classic</strong>
+                <small>House party</small>
+              </label>
+              <label class="choice-card">
+                <input type="radio" name="spicyLevel" value="wild">
+                <span class="choice-emoji" aria-hidden="true">🔥</span>
+                <strong>Wild</strong>
+                <small>No mercy</small>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="toggles-box">
+            <span class="field-legend">Special House Rules</span>
+            <label class="toggle-row" for="rule-no-repeat">
+              <input type="checkbox" id="rule-no-repeat" checked>
+              <span>
+                <strong>No Repeat Upgrade</strong>
+                <small>Repeated prompts upgrade to ×2 penalty!</small>
+              </span>
+            </label>
+            <label class="toggle-row" for="rule-truth-esc">
+              <input type="checkbox" id="rule-truth-esc" checked>
+              <span>
+                <strong>Truth Escalation</strong>
+                <small>Group can force a Truth on weak Dares</small>
+              </span>
+            </label>
+            <label class="toggle-row" for="rule-exact-finish">
+              <input type="checkbox" id="rule-exact-finish">
+              <span>
+                <strong>Exact Roll to Win</strong>
+                <small>Overshooting bounces back from the crown</small>
+              </span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Right column: Players / Teams -->
+        <div class="panel setup-panel players-panel">
+          <div class="players-panel-head">
+            <h2 class="panel-heading" id="players-section-title">2. Assemble Your Squad</h2>
+            <span class="count-badge" id="player-count-badge">4 / 8</span>
+          </div>
+
+          <p class="panel-hint" id="players-hint">Pick a unique name and token for each player. Tap any token icon to swap it!</p>
+
+          <div id="players-list" class="players-setup-list" aria-live="polite"></div>
+
+          <div class="player-add-row">
+            <button type="button" class="btn btn-secondary" id="btn-add-player">
+              <span aria-hidden="true">＋</span> Add Player
+            </button>
+            <button type="button" class="btn btn-ghost" id="btn-randomize-order">
+              <span aria-hidden="true">🔀</span> Shuffle Order
+            </button>
+          </div>
+
+          <div class="setup-cta-area">
+            <button type="submit" class="btn btn-primary btn-xl" id="btn-start-game">
+              <span>Let’s Get Tipsy!</span>
+              <span aria-hidden="true">🎲</span>
+            </button>
+            <button type="button" class="btn btn-secondary btn-resume" id="btn-resume-game" hidden>
+              Resume Saved Game
+            </button>
+            <p class="responsible-note">
+              Play responsibly · Drink water between rounds · Never drink and drive.
+            </p>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <!-- ==================== GAME BOARD VIEW ==================== -->
+    <section id="game-view" class="game-layout" aria-label="Tipsy Land game board" hidden>
+      <!-- Active House Rules Bar -->
+      <div id="house-rules-bar" class="house-rules-bar" hidden>
+        <span class="rules-bar-label">⚡ Active Rules:</span>
+        <div id="house-rules-chips" class="rules-chips"></div>
+      </div>
+
+      <div class="game-stage">
+        <!-- Interactive Board Canvas -->
+        <div class="board-shell">
+          <div class="board-frame">
+            <svg id="board-path-svg" class="board-path-svg" aria-hidden="true"></svg>
+            <div id="board-grid" class="board-grid" role="list" aria-label="Game board spaces"></div>
+            <div id="tokens-layer" class="tokens-layer" aria-hidden="true"></div>
+          </div>
+
+          <!-- Legend -->
+          <div class="board-legend" aria-label="Space types legend">
+            <span class="legend-item"><i style="--dot:#ff922b"></i>Drink</span>
+            <span class="legend-item"><i style="--dot:#ffb703"></i>Social</span>
+            <span class="legend-item"><i style="--dot:#38bdf8"></i>Truth</span>
+            <span class="legend-item"><i style="--dot:#ff4d94"></i>Dare</span>
+            <span class="legend-item"><i style="--dot:#b17aff"></i>NHIE</span>
+            <span class="legend-item"><i style="--dot:#ff6b6b"></i>Call Out</span>
+            <span class="legend-item"><i style="--dot:#00e5ff"></i>Mini-Game</span>
+            <span class="legend-item"><i style="--dot:#f472b6"></i>Team</span>
+            <span class="legend-item"><i style="--dot:#a3e635"></i>Wild</span>
+          </div>
+        </div>
+
+        <!-- Side Control Dock (Turn Controller + Standings) -->
+        <aside class="control-dock" aria-label="Turn controls and scoreboard">
+          <!-- Current Turn & Dice Card -->
+          <div class="panel turn-panel" id="turn-panel">
+            <div class="turn-header">
+              <span class="turn-round" id="round-label">Round 1</span>
+              <span class="turn-mode-chip" id="mode-chip">Classic</span>
+            </div>
+
+            <div class="active-player-banner">
+              <div class="avatar-ring" id="active-token-preview" aria-hidden="true"></div>
+              <div class="active-player-meta">
+                <span class="up-next-label">NOW ROLLING</span>
+                <strong class="active-player-name" id="active-player-name">Alex</strong>
+                <span class="active-player-pos" id="active-player-pos">Tile 1 / 40 · Start</span>
+              </div>
+            </div>
+
+            <!-- Speed Run 5s countdown -->
+            <div id="speed-timer-wrap" class="speed-timer-wrap" hidden>
+              <div class="speed-timer-head">
+                <span>⏱️ Speed Run Timer!</span>
+                <strong id="speed-timer-sec">5.0s</strong>
+              </div>
+              <div class="speed-timer-track">
+                <div id="speed-timer-fill" class="speed-timer-fill"></div>
+              </div>
+            </div>
+
+            <!-- 3D CSS Die -->
+            <div class="dice-stage">
+              <button type="button" class="dice-btn" id="btn-roll-dice" aria-label="Roll the die">
+                <span class="die" id="die-visual" data-face="1" aria-hidden="true">
+                  <span class="pip p1"></span>
+                  <span class="pip p2"></span>
+                  <span class="pip p3"></span>
+                  <span class="pip p4"></span>
+                  <span class="pip p5"></span>
+                  <span class="pip p6"></span>
+                  <span class="pip p7"></span>
+                  <span class="pip p8"></span>
+                  <span class="pip p9"></span>
+                </span>
+              </button>
+              <div class="dice-info">
+                <strong id="roll-status-title">Tap to Roll!</strong>
+                <span id="roll-status-sub">Press Space or R anytime</span>
+              </div>
+            </div>
+
+            <button type="button" class="btn btn-primary btn-roll-cta" id="btn-roll-cta">
+              <span aria-hidden="true">🎲</span> Roll Die
+            </button>
+          </div>
+
+          <!-- Live Standings -->
+          <div class="panel standings-panel">
+            <div class="standings-head">
+              <h2>Squad Board</h2>
+              <span id="sip-unit-label" class="muted-tag">Sips</span>
+            </div>
+            <ul id="standings-list" class="standings-list"></ul>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== CARD / EVENT MODAL ==================== -->
+  <dialog id="event-dialog" class="game-dialog" aria-labelledby="event-title">
+    <div class="dialog-card" id="event-card">
+      <div class="card-top-band" id="event-band">
+        <span class="card-type-pill" id="event-type-pill">
+          <span id="event-icon" aria-hidden="true">🔥</span>
+          <span id="event-type-label">DARE</span>
+        </span>
+        <span class="card-owner-pill" id="event-owner-pill">Alex</span>
+      </div>
+
+      <div id="event-upgrade-banner" class="upgrade-banner" hidden>
+        ⚡ NO REPEAT RULE! Already drawn earlier — penalty upgraded to ×2!
+      </div>
+
+      <h1 id="event-title" class="dialog-title">Dare Time!</h1>
+      <p id="event-text" class="dialog-prompt"></p>
+
+      <!-- Dynamic interactive area (Vote picker / Give sips / Team partner / Mini-games / Wild input) -->
+      <div id="event-interactive" class="event-interactive"></div>
+
+      <!-- Action buttons -->
+      <div id="event-actions" class="dialog-actions"></div>
+    </div>
+  </dialog>
+
+  <!-- ==================== WILD HOUSE RULE ADDER ==================== -->
+  <dialog id="wild-dialog" class="game-dialog" closedby="any" aria-labelledby="wild-dialog-title">
+    <div class="dialog-card compact-card">
+      <div class="card-top-band band-wild">
+        <span class="card-type-pill"><span>⚡</span><span>Wild House Rule</span></span>
+        <button type="button" class="dialog-x" data-close-dialog="wild-dialog" aria-label="Close">✕</button>
+      </div>
+      <h1 id="wild-dialog-title" class="dialog-title">Invent a Rule!</h1>
+      <p class="dialog-subtitle">Everyone has to obey this rule until the game ends (or someone deletes it).</p>
+
+      <label class="text-field-label" for="wild-rule-input">New House Rule</label>
+      <input id="wild-rule-input" class="text-input" type="text" maxlength="90" placeholder="e.g., Speak in a pirate accent before rolling!" autofocus>
+
+      <div class="quick-suggestions" id="wild-quick-chips"></div>
+
+      <div class="dialog-actions">
+        <button type="button" class="btn btn-secondary" data-close-dialog="wild-dialog">Cancel</button>
+        <button type="button" class="btn btn-primary" id="btn-save-wild-rule">Lock In Rule ⚡</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ==================== SCOREBOARD & DRINK LOG ==================== -->
+  <dialog id="log-dialog" class="game-dialog" closedby="any" aria-labelledby="log-title">
+    <div class="dialog-card">
+      <div class="card-top-band band-social">
+        <span class="card-type-pill"><span>📊</span><span>Party Log &amp; Stats</span></span>
+        <button type="button" class="dialog-x" data-close-dialog="log-dialog" aria-label="Close">✕</button>
+      </div>
+      <h1 id="log-title" class="dialog-title">Night Recap So Far</h1>
+
+      <div class="stats-table-wrap">
+        <table class="stats-table">
+          <caption class="visually-hidden">Player statistics</caption>
+          <thead>
+            <tr>
+              <th scope="col">Player</th>
+              <th scope="col">Tile</th>
+              <th scope="col" id="th-sips">Sips</th>
+              <th scope="col" id="th-shots">Shots</th>
+              <th scope="col">Dares</th>
+            </tr>
+          </thead>
+          <tbody id="stats-table-body"></tbody>
+        </table>
+      </div>
+
+      <h2 class="sub-heading">Recent Moves</h2>
+      <ul id="event-log-list" class="event-log-list"></ul>
+
+      <div class="dialog-actions">
+        <button type="button" class="btn btn-primary" data-close-dialog="log-dialog" autofocus>Back to Board</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ==================== RULES MODAL ==================== -->
+  <dialog id="rules-dialog" class="game-dialog" closedby="any" aria-labelledby="rules-title">
+    <div class="dialog-card">
+      <div class="card-top-band band-truth">
+        <span class="card-type-pill"><span>📖</span><span>How to Play</span></span>
+        <button type="button" class="dialog-x" data-close-dialog="rules-dialog" aria-label="Close">✕</button>
+      </div>
+      <h1 id="rules-title" class="dialog-title">Tipsy Land Rules</h1>
+      <p class="dialog-subtitle">Based on the classic chaotic party board game featured on PsyCat Games.</p>
+
+      <div class="rules-grid">
+        <div class="rule-box">
+          <strong>🎲 Core Loop</strong>
+          <p>Take turns rolling the die and hopping along the board. Follow every tile you land on—no safe turns! First to reach the Crown wins.</p>
+        </div>
+        <div class="rule-box">
+          <strong>🔥 Dares &amp; Penalties</strong>
+          <p>Complete the prompt to survive free, or tap <em>Refuse / Penalty</em> to take the drink penalty automatically tracked on your scoreboard.</p>
+        </div>
+        <div class="rule-box">
+          <strong>⚡ Special Mechanics</strong>
+          <p><strong>No Repeat:</strong> Drawn a card before? Its penalty doubles! <strong>Truth Escalation:</strong> Group can force a Truth on half-hearted dares.</p>
+        </div>
+        <div class="rule-box">
+          <strong>⏱️ Game Modes</strong>
+          <p><strong>Speed Run:</strong> 28 tiles &amp; a 5-second roll timer (timeout = penalty + skip!). <strong>Couples:</strong> Pairs share one token and every sip.</p>
+        </div>
+      </div>
+
+      <p class="responsible-note">
+        Always welcome to switch to <strong>Mocktail / Zero Edition</strong> so everyone enjoys the chaos with water, soda, or mocktails.
+      </p>
+
+      <div class="dialog-actions">
+        <button type="button" class="btn btn-primary" data-close-dialog="rules-dialog" autofocus>Got It — Let’s Play!</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ==================== WINNER CELEBRATION ==================== -->
+  <dialog id="winner-dialog" class="game-dialog" aria-labelledby="winner-title">
+    <div class="dialog-card winner-card">
+      <div class="winner-crown" aria-hidden="true">👑</div>
+      <p class="hero-eyebrow">TIPSY LAND CHAMPION</p>
+      <h1 id="winner-title" class="dialog-title winner-name">Alex Wins!</h1>
+      <p id="winner-subtitle" class="dialog-subtitle"></p>
+
+      <div id="winner-awards" class="awards-grid"></div>
+
+      <div class="dialog-actions">
+        <button type="button" class="btn btn-secondary" id="btn-winner-setup">Change Setup</button>
+        <button type="button" class="btn btn-primary" id="btn-play-again" autofocus>Play Again! 🎲</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
